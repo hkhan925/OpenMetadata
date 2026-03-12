@@ -16,7 +16,6 @@ import {
   Button,
   Dialog,
   Dot,
-  LoadingIndicator,
   Modal,
   ModalOverlay,
   RadioButton,
@@ -41,7 +40,6 @@ import { isEmpty } from 'lodash';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ReactComponent as CloudUpload } from '../../../assets/svg/upload-cloud.svg';
-import Loader from '../../common/Loader/Loader';
 import { CreateDataContract } from '../../../generated/api/data/createDataContract';
 import { DataContract } from '../../../generated/entity/data/dataContract';
 import { ContractValidation } from '../../../generated/entity/datacontract/contractValidation';
@@ -57,6 +55,7 @@ import {
   validateODCSYaml,
 } from '../../../rest/contractAPI';
 import { showErrorToast, showSuccessToast } from '../../../utils/ToastUtils';
+import Loader from '../../common/Loader/Loader';
 import {
   ContractImportModalProps,
   ImportMode,
@@ -518,8 +517,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
       return (
         <div
           className="contract-preview-card"
-          data-testid="contract-preview-card"
-        >
+          data-testid="contract-preview-card">
           <Typography as="p" className="preview-header">
             {t('label.contract-preview')}
           </Typography>
@@ -659,7 +657,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
     if (isValidating) {
       return (
         <div className="validation-loading-panel">
-          <LoadingIndicator className="tw:text-secondary tw:mb-3" size={24} />
+          <Loader className="tw:mb-3" size="small" />
           <Typography as="p" className="tw:text-sm tw:text-secondary">
             {t('message.validating-contract-schema')}
           </Typography>
@@ -671,8 +669,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
       return (
         <div
           className="validation-panel-inner"
-          data-testid="server-validation-error-panel"
-        >
+          data-testid="server-validation-error-panel">
           <div className="validation-panel-row tw:mb-4 tw:pb-4 tw:border-b tw:border-secondary">
             <Typography as="span" className="tw:text-sm tw:font-semibold">
               {t('label.schema-validation')}
@@ -712,8 +709,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
       return (
         <div
           className="validation-panel-inner"
-          data-testid="server-validation-failed-error-panel"
-        >
+          data-testid="server-validation-failed-error-panel">
           <div className="validation-panel-row tw:mb-4 tw:pb-4 tw:border-b tw:border-secondary">
             <Typography as="span" className="tw:text-sm tw:font-semibold">
               {t('label.schema-validation')}
@@ -726,20 +722,17 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
           <div className="tw:flex-1 tw:overflow-y-auto tw:min-h-[200px]">
             <div
               className="tw:flex tw:flex-col tw:gap-2"
-              data-testid="failed-fields-list"
-            >
+              data-testid="failed-fields-list">
               {serverValidation.schemaValidation?.failedFields?.map(
                 (field, index) => (
                   <div
                     className="tw:flex tw:items-center tw:gap-2"
-                    key={`notfound-${index}`}
-                  >
+                    key={`notfound-${index}`}>
                     <Dot className="tw:size-2 tw:text-error-600 tw:flex-shrink-0" />
                     <Typography
                       as="span"
                       className="tw:text-sm"
-                      data-testid={`failed-field-${index}`}
-                    >
+                      data-testid={`failed-field-${index}`}>
                       {field} - {t('label.not-found-lowercase')}
                     </Typography>
                   </div>
@@ -749,14 +742,12 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                 (field, index) => (
                   <div
                     className="tw:flex tw:items-center tw:gap-2"
-                    key={`duplicate-${index}`}
-                  >
+                    key={`duplicate-${index}`}>
                     <Dot className="tw:size-2 tw:text-error-600 tw:flex-shrink-0" />
                     <Typography
                       as="span"
                       className="tw:text-sm"
-                      data-testid={`duplicate-field-${index}`}
-                    >
+                      data-testid={`duplicate-field-${index}`}>
                       {field} - {t('label.duplicate')}
                     </Typography>
                   </div>
@@ -766,14 +757,12 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                 (field, index) => (
                   <div
                     className="tw:flex tw:items-center tw:gap-2"
-                    key={`typemismatch-${index}`}
-                  >
+                    key={`typemismatch-${index}`}>
                     <Dot className="tw:size-2 tw:text-error-600 tw:flex-shrink-0" />
                     <Typography
                       as="span"
                       className="tw:text-sm"
-                      data-testid={`type-mismatch-field-${index}`}
-                    >
+                      data-testid={`type-mismatch-field-${index}`}>
                       {field}
                     </Typography>
                   </div>
@@ -817,8 +806,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
       return (
         <div
           className="validation-panel-inner"
-          data-testid="entity-validation-error-panel"
-        >
+          data-testid="entity-validation-error-panel">
           <div className="validation-panel-row tw:mb-4 tw:pb-4 tw:border-b tw:border-secondary">
             <Typography as="span" className="tw:text-sm tw:font-semibold">
               {t('label.contract-validation')}
@@ -831,8 +819,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
           <div className="tw:flex-1 tw:min-h-[200px]">
             <div
               className="tw:flex tw:flex-col tw:gap-2"
-              data-testid="entity-errors-list"
-            >
+              data-testid="entity-errors-list">
               {allErrors.map((error, index) => (
                 <div className="tw:flex tw:items-start tw:gap-2" key={index}>
                   <Dot
@@ -842,8 +829,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                   <Typography
                     as="span"
                     className="tw:text-sm tw:break-words"
-                    data-testid={`entity-error-${index}`}
-                  >
+                    data-testid={`entity-error-${index}`}>
                     {error}
                   </Typography>
                 </div>
@@ -876,8 +862,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
     return (
       <div
         className="validation-panel-inner"
-        data-testid="validation-success-panel"
-      >
+        data-testid="validation-success-panel">
         <div className="validation-panel-row tw:mb-4 tw:pb-4 tw:border-b tw:border-secondary">
           <Typography as="span" className="tw:text-sm tw:font-semibold">
             {t('label.schema-validation')}
@@ -902,26 +887,22 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
             <div className="tw:mt-4">
               <Typography
                 as="p"
-                className="tw:text-sm tw:font-semibold tw:text-warning-700 tw:mb-2"
-              >
+                className="tw:text-sm tw:font-semibold tw:text-warning-700 tw:mb-2">
                 {t('label.type-mismatches')}
               </Typography>
               <div
                 className="tw:flex tw:flex-col tw:gap-2"
-                data-testid="type-mismatch-warnings-list"
-              >
+                data-testid="type-mismatch-warnings-list">
                 {serverValidation?.schemaValidation?.typeMismatchFields?.map(
                   (field) => (
                     <div
                       className="tw:flex tw:items-center tw:gap-2"
-                      key={field}
-                    >
+                      key={field}>
                       <AlertTriangle className="tw:size-4 tw:text-warning-600" />
                       <Typography
                         as="span"
                         className="tw:text-sm"
-                        data-testid={`type-mismatch-warning-${field}`}
-                      >
+                        data-testid={`type-mismatch-warning-${field}`}>
                         {field}
                       </Typography>
                     </div>
@@ -970,13 +951,11 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
       <div className="tw:flex tw:flex-col tw:gap-3 tw:mt-4">
         <div
           className="existing-contract-warning"
-          data-testid="existing-contract-warning"
-        >
+          data-testid="existing-contract-warning">
           <AlertTriangle className="tw:size-5 tw:text-warning-600 tw:shrink-0 tw:mt-0.5" />
           <Typography
             as="span"
-            className="tw:text-sm tw:text-warning-800 tw:leading-5"
-          >
+            className="tw:text-sm tw:text-warning-800 tw:leading-5">
             {t('message.existing-contract-detected')}{' '}
             <strong>{t('message.please-select-action-below')}</strong>
           </Typography>
@@ -988,8 +967,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
               importMode === 'merge' ? ' selected' : ''
             }`}
             data-testid="import-mode-merge"
-            onClick={() => setImportMode('merge')}
-          >
+            onClick={() => setImportMode('merge')}>
             <div className="tw:flex tw:justify-between tw:items-start">
               <div>
                 <Typography as="p" className="option-title">
@@ -1007,8 +985,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
               importMode === 'replace' ? ' selected' : ''
             }`}
             data-testid="import-mode-replace"
-            onClick={() => setImportMode('replace')}
-          >
+            onClick={() => setImportMode('replace')}>
             <div className="tw:flex tw:justify-between tw:items-start">
               <div>
                 <Typography as="p" className="option-title">
@@ -1037,8 +1014,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
           <Typography
             as="span"
             className="tw:text-sm tw:font-semibold"
-            data-testid="multi-object-contract-detected"
-          >
+            data-testid="multi-object-contract-detected">
             {t('message.multi-object-contract-detected')}
           </Typography>
         </div>
@@ -1050,13 +1026,11 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
             selectedKey={selectedObjectName || null}
             onSelectionChange={(key) =>
               setSelectedObjectName(key ? String(key) : '')
-            }
-          >
+            }>
             {(item) => (
               <SelectItem
                 data-testid={`schema-object-option-${item.id}`}
-                id={item.id}
-              >
+                id={item.id}>
                 {item.label}
               </SelectItem>
             )}
@@ -1080,35 +1054,29 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
         if (!isOpen && !isLoading) {
           handleReset();
         }
-      }}
-    >
+      }}>
       <Modal
         className={`tw:rounded-xl tw:bg-white tw:max-h-[90vh]${
           yamlContent ? ' tw:max-w-[900px]' : ' tw:max-w-2xl'
-        }`}
-      >
+        }`}>
         <Dialog className="tw:flex tw:flex-col tw:h-full">
           <div
             className="odcs-import-modal"
-            data-testid="import-contract-modal"
-          >
+            data-testid="import-contract-modal">
             <div
               className={`modal-header${yamlContent ? ' with-shadow' : ''}`}
-              data-testid="import-contract-modal-title"
-            >
+              data-testid="import-contract-modal-title">
               <div>
                 <Typography
                   as="p"
-                  className="tw:text-sm tw:font-semibold tw:leading-5"
-                >
+                  className="tw:text-sm tw:font-semibold tw:leading-5">
                   {isODCSFormat
                     ? t('label.import-odcs-contract')
                     : t('label.import-contract')}
                 </Typography>
                 <Typography
                   as="p"
-                  className="tw:text-sm tw:leading-5 tw:mt-1 tw:text-secondary"
-                >
+                  className="tw:text-sm tw:leading-5 tw:mt-1 tw:text-secondary">
                   {t('message.upload-file-description')}
                 </Typography>
               </div>
@@ -1127,8 +1095,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
               <div
                 className={`import-content-wrapper${
                   yamlContent ? ' with-file' : ''
-                }`}
-              >
+                }`}>
                 <div className="source-panel">
                   {!yamlContent ? (
                     <div
@@ -1138,8 +1105,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                       data-testid="drop-zone"
                       onDragLeave={handleDragLeave}
                       onDragOver={handleDragOver}
-                      onDrop={handleDrop}
-                    >
+                      onDrop={handleDrop}>
                       <input
                         accept=".yaml,.yml"
                         data-testid="file-upload-input"
@@ -1150,24 +1116,21 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                       />
                       <label
                         className="tw:flex tw:flex-col tw:items-center tw:justify-center tw:cursor-pointer tw:w-full"
-                        htmlFor="file-upload-input"
-                      >
+                        htmlFor="file-upload-input">
                         <div className="upload-icon-wrapper">
                           <CloudUpload height={20} width={20} />
                         </div>
-                        <Typography as="p" className="tw:text-sm tw:leading-5">
-                          <Typography
-                            as="span"
-                            className="tw:text-brand-600 tw:font-semibold tw:cursor-pointer"
-                          >
+                        <p className="tw:text-sm tw:leading-5">
+                          <span className="tw:text-brand-600 tw:font-semibold tw:cursor-pointer">
                             {t('label.click-to-upload')}
-                          </Typography>{' '}
-                          {t('label.or-drag-and-drop')}
-                        </Typography>
+                          </span>{' '}
+                          <span className="tw:text-secondary tw:cursor-pointer">
+                            {t('label.or-drag-and-drop')}
+                          </span>
+                        </p>
                         <Typography
                           as="p"
-                          className="tw:text-xs tw:leading-[18px] tw:mt-1 tw:text-secondary"
-                        >
+                          className="tw:text-xs tw:leading-[18px] tw:mt-1 tw:text-secondary">
                           {t('label.supports-yaml-format')}
                         </Typography>
                       </label>
@@ -1176,8 +1139,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                     <>
                       <div
                         className="file-info-card"
-                        data-testid="file-info-card"
-                      >
+                        data-testid="file-info-card">
                         <div className="file-info">
                           <File06 className="file-icon" />
                           <Typography as="span" className="file-name">
@@ -1205,8 +1167,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                   <div
                     className={`validation-panel${
                       parseError ? ' error-bg' : ''
-                    }`}
-                  >
+                    }`}>
                     {renderValidationPanel()}
                   </div>
                 )}
@@ -1218,8 +1179,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                 color="secondary"
                 data-testid="cancel-button"
                 isDisabled={isLoading}
-                onPress={handleReset}
-              >
+                onPress={handleReset}>
                 {t('label.cancel')}
               </Button>
               <Button
@@ -1227,8 +1187,7 @@ const ContractImportModal: React.FC<ContractImportModalProps> = ({
                 data-testid="import-button"
                 isDisabled={isImportDisabled || isLoading}
                 isLoading={isLoading || isValidating}
-                onPress={handleImport}
-              >
+                onPress={handleImport}>
                 {t('label.import')}
               </Button>
             </div>
