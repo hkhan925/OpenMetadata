@@ -1742,9 +1742,7 @@ version: "1.0.0"`;
 
       // Step 2: Edit the contract via UI - add SLA
       await page.getByTestId('manage-contract-actions').click();
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
       await page.getByTestId('contract-edit-button').click();
 
       // Wait for edit mode
@@ -1833,9 +1831,7 @@ version: "1.0.0"`;
 
       // Step 2: Edit the contract via UI - modify SLA values
       await page.getByTestId('manage-contract-actions').click();
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
       await page.getByTestId('contract-edit-button').click();
 
       // Wait for edit mode
@@ -2026,9 +2022,7 @@ version: "1.0.0"`;
       await test.step('Export as OM format and modify description', async () => {
         const downloadPromise = page.waitForEvent('download');
         await page.getByTestId('manage-contract-actions').click();
-        await page.waitForSelector('.contract-action-dropdown', {
-          state: 'visible',
-        });
+        await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
         await page.getByTestId('export-contract-button').click();
 
         const download = await downloadPromise;
@@ -2048,9 +2042,7 @@ version: "1.0.0"`;
 
       await test.step('Import modified OM YAML with merge option', async () => {
         await page.getByTestId('manage-contract-actions').click();
-        await page.waitForSelector('.contract-action-dropdown', {
-          state: 'visible',
-        });
+        await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
         await page.getByTestId('import-openmetadata-contract-button').click();
 
         await page.getByTestId('import-contract-modal').waitFor({
@@ -2155,9 +2147,7 @@ version: "1.0.0"`;
       // Step 2: Export as OpenMetadata (OM) format
       const omDownloadPromise = page.waitForEvent('download');
       await page.getByTestId('manage-contract-actions').click();
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
       await page.getByTestId('export-contract-button').click();
 
       const omDownload = await omDownloadPromise;

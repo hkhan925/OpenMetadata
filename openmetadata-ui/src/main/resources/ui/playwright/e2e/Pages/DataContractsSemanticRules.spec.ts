@@ -138,9 +138,7 @@ test.describe('Data Contracts Semantics Rule Owner', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -245,9 +243,7 @@ test.describe('Data Contracts Semantics Rule Owner', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -353,9 +349,7 @@ test.describe('Data Contracts Semantics Rule Owner', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -459,9 +453,7 @@ test.describe('Data Contracts Semantics Rule Owner', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -546,9 +538,7 @@ test.describe('Data Contracts Semantics Rule Owner', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -631,9 +621,7 @@ test.describe('Data Contracts Semantics Rule Owner', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -729,9 +717,7 @@ test.describe('Data Contracts Semantics Rule Description', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -825,9 +811,7 @@ test.describe('Data Contracts Semantics Rule Description', () => {
       });
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -915,9 +899,7 @@ test.describe('Data Contracts Semantics Rule Description', () => {
       });
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1008,9 +990,7 @@ test.describe('Data Contracts Semantics Rule Description', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1108,9 +1088,7 @@ test.describe('Data Contracts Semantics Rule Domain', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1196,9 +1174,7 @@ test.describe('Data Contracts Semantics Rule Domain', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1285,9 +1261,7 @@ test.describe('Data Contracts Semantics Rule Domain', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1372,9 +1346,7 @@ test.describe('Data Contracts Semantics Rule Domain', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1452,9 +1424,7 @@ test.describe('Data Contracts Semantics Rule Domain', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1531,9 +1501,7 @@ test.describe('Data Contracts Semantics Rule Domain', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1652,9 +1620,7 @@ test.describe('Data Contracts Semantics Rule Version', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1777,9 +1743,7 @@ test.describe('Data Contracts Semantics Rule Version', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1862,9 +1826,7 @@ test.describe('Data Contracts Semantics Rule Version', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -1948,9 +1910,7 @@ test.describe('Data Contracts Semantics Rule Version', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2035,9 +1995,7 @@ test.describe('Data Contracts Semantics Rule Version', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2123,9 +2081,7 @@ test.describe('Data Contracts Semantics Rule Version', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2247,9 +2203,7 @@ test.describe('Data Contracts Semantics Rule DataProduct', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2352,9 +2306,7 @@ test.describe('Data Contracts Semantics Rule DataProduct', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2457,9 +2409,7 @@ test.describe('Data Contracts Semantics Rule DataProduct', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2560,9 +2510,7 @@ test.describe('Data Contracts Semantics Rule DataProduct', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2655,9 +2603,7 @@ test.describe('Data Contracts Semantics Rule DataProduct', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2752,9 +2698,7 @@ test.describe('Data Contracts Semantics Rule DataProduct', () => {
 
         await page.getByTestId('manage-contract-actions').click();
 
-        await page.waitForSelector('.contract-action-dropdown', {
-          state: 'visible',
-        });
+        await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
         const runNowResponse = page.waitForResponse(
           '/api/v1/dataContracts/*/validate'
@@ -2850,9 +2794,7 @@ test.describe('Data Contracts Semantics Rule DisplayName', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -2946,9 +2888,7 @@ test.describe('Data Contracts Semantics Rule DisplayName', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -3039,9 +2979,7 @@ test.describe('Data Contracts Semantics Rule DisplayName', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -3134,9 +3072,7 @@ test.describe('Data Contracts Semantics Rule DisplayName', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -3222,9 +3158,7 @@ test.describe('Data Contracts Semantics Rule DisplayName', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -3312,9 +3246,7 @@ test.describe('Data Contracts Semantics Rule DisplayName', () => {
 
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       const runNowResponse = page.waitForResponse(
         '/api/v1/dataContracts/*/validate'
@@ -3398,9 +3330,7 @@ test.describe('Data Contracts Semantics Rule Updated on', () => {
     await test.step('UpdatedOn with Between condition should failed', async () => {
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       await page.getByTestId('contract-edit-button').click();
 
@@ -3486,9 +3416,7 @@ test.describe('Data Contracts Semantics Rule Updated on', () => {
     await test.step('UpdatedOn with Between condition should passed', async () => {
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       await page.getByTestId('contract-edit-button').click();
 
@@ -3586,9 +3514,7 @@ test.describe('Data Contracts Semantics Rule Updated on', () => {
     await test.step('UpdatedOn with Less than condition should passed', async () => {
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       await page.getByTestId('contract-edit-button').click();
 
@@ -3685,9 +3611,7 @@ test.describe('Data Contracts Semantics Rule Updated on', () => {
     await test.step('UpdatedOn with Greater than condition should passed', async () => {
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       await page.getByTestId('contract-edit-button').click();
 
@@ -3783,9 +3707,7 @@ test.describe('Data Contracts Semantics Rule Updated on', () => {
     await test.step('UpdatedOn with Less than condition should failed', async () => {
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       await page.getByTestId('contract-edit-button').click();
 
@@ -3885,9 +3807,7 @@ test.describe('Data Contracts Semantics Rule Updated on', () => {
     await test.step('UpdatedOn with GreaterThanEqual condition should failed', async () => {
       await page.getByTestId('manage-contract-actions').click();
 
-      await page.waitForSelector('.contract-action-dropdown', {
-        state: 'visible',
-      });
+      await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
       await page.getByTestId('contract-edit-button').click();
 

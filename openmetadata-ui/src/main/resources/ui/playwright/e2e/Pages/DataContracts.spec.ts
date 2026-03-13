@@ -142,7 +142,7 @@ test.describe('Data Contracts', PLAYWRIGHT_SAMPLE_DATA_TAG_OBJ, () => {
     test(`Create Data Contract and validate for ${entityType}`, async ({
       page,
     }) => {
-      test.setTimeout(360000);
+      test.slow(true);
 
       const testClassification = new ClassificationClass();
       const testTag = new TagClass({
@@ -925,9 +925,7 @@ test.describe('Data Contracts', PLAYWRIGHT_SAMPLE_DATA_TAG_OBJ, () => {
       await test.step('Re-select some columns on page 1, save and validate', async () => {
         await page.getByTestId('manage-contract-actions').click();
 
-        await page.waitForSelector('.contract-action-dropdown', {
-          state: 'visible',
-        });
+        await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
         await page.getByTestId('contract-edit-button').click();
 
         const columnResponse = page.waitForResponse(
@@ -1496,9 +1494,7 @@ test.describe('Data Contracts', PLAYWRIGHT_SAMPLE_DATA_TAG_OBJ, () => {
     // Run Contract After Schema Change should Fail
     await page.getByTestId('manage-contract-actions').click();
 
-    await page.waitForSelector('.contract-action-dropdown', {
-      state: 'visible',
-    });
+    await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
     await page.getByTestId('contract-run-now-button').click();
 
@@ -1527,9 +1523,7 @@ test.describe('Data Contracts', PLAYWRIGHT_SAMPLE_DATA_TAG_OBJ, () => {
 
     await page.getByTestId('manage-contract-actions').click();
 
-    await page.waitForSelector('.contract-action-dropdown', {
-      state: 'visible',
-    });
+    await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
     await page.getByTestId('contract-edit-button').click();
 
     await page.getByRole('tab', { name: 'Schema' }).click();
@@ -2114,9 +2108,7 @@ test.describe('Data Contracts', PLAYWRIGHT_SAMPLE_DATA_TAG_OBJ, () => {
         // Click to import via the modal
         await page.getByTestId('manage-contract-actions').click();
 
-        await page.waitForSelector('.contract-action-dropdown', {
-          state: 'visible',
-        });
+        await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
         await page.getByTestId('import-odcs-contract-button').click();
 
@@ -2197,9 +2189,7 @@ description:
       await test.step('Import again via modal with replace mode', async () => {
         await page.getByTestId('manage-contract-actions').click();
 
-        await page.waitForSelector('.contract-action-dropdown', {
-          state: 'visible',
-        });
+        await page.getByTestId('export-contract-button').waitFor({ state: 'visible' });
 
         await page.getByTestId('import-odcs-contract-button').click();
 
