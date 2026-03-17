@@ -11,19 +11,18 @@
  *  limitations under the License.
  */
 
-import { Theme } from '@mui/material';
+import { defaultColors } from '@openmetadata/ui-core-components';
 
 /**
  * Reusable container styles for Domain-related pages
  * Provides consistent styling with white background, border, and nested element overrides
  *
- * @param theme - MUI theme object for accessing palette colors
  * @returns SxProps object for MUI Box component
  */
-export const getDomainContainerStyles = (theme: Theme) => ({
+export const getDomainContainerStyles = () => ({
   backgroundColor: 'background.paper',
   border: '1px solid',
-  borderColor: theme.palette.allShades?.blueGray?.[100],
+  borderColor: defaultColors.blueGray[100],
   borderRadius: 1.5,
   marginBottom: 5,
   '& .grid-container': {
@@ -39,7 +38,7 @@ export const getDomainContainerStyles = (theme: Theme) => ({
   },
   '& .assets-tab-container': {
     border: '1px solid',
-    borderColor: theme.palette.allShades?.blueGray?.[100],
+    borderColor: defaultColors?.blueGray[100],
   },
   '& .grid-container > #KnowledgePanel\\.LeftPanel': {
     border: 'none',

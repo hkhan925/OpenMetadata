@@ -10,7 +10,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { Theme } from '@mui/material';
+import { defaultColors } from '@openmetadata/ui-core-components';
 import { Edge } from 'reactflow';
 
 export interface EdgeStyle {
@@ -27,32 +27,29 @@ function calculateEdgeStyle(
   hasTracedContext: boolean,
   dqHighlightedEdges: Set<string>,
   selectedColumn: string | undefined,
-  theme: Theme,
   isColumnLineage: boolean,
   isColumnHighlighted: boolean,
   isEdgeHovered?: boolean
 ): EdgeStyle {
-  let stroke = isEdgeHovered
-    ? theme.palette.primary.main
-    : 'rgba(177, 177, 183)';
+  let stroke = isEdgeHovered ? defaultColors.brand[600] : 'rgba(177, 177, 183)';
   let opacity = 1;
   const strokeWidth = 2;
 
   if (isNodeTraced) {
-    stroke = theme.palette.primary.main;
+    stroke = defaultColors.brand[600];
   } else if (hasTracedContext) {
     opacity = 0.3;
   }
 
   if (isColumnLineage && isColumnHighlighted) {
     stroke = selectedColumn
-      ? theme.palette.allShades.indigo[600]
-      : theme.palette.primary.main;
+      ? defaultColors.indigo[600]
+      : defaultColors.brand[600];
     opacity = 1;
   }
 
   if (dqHighlightedEdges.has(edge.id)) {
-    stroke = theme.palette.allShades.error[600];
+    stroke = defaultColors.error[600];
     opacity = 1;
   }
 
@@ -81,7 +78,6 @@ export function computeEdgeStyle(
   tracedColumns: Set<string>,
   dqHighlightedEdges: Set<string>,
   selectedColumn: string | undefined,
-  theme: Theme,
   isColumnLineage: boolean,
   sourceHandle?: string | null,
   targetHandle?: string | null,
@@ -128,7 +124,6 @@ export function computeEdgeStyle(
     hasTracedContext,
     dqHighlightedEdges,
     selectedColumn,
-    theme,
     isColumnLineage,
     isColumnHighlighted,
     isEdgeHovered

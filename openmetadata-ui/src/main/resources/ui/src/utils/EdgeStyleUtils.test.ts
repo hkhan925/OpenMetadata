@@ -10,24 +10,13 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { Theme } from '@mui/material';
+import { defaultColors } from '@openmetadata/ui-core-components';
 import { Edge } from 'reactflow';
 import {
   clearEdgeStyleCache,
   computeEdgeStyle,
   invalidateEdgeStyles,
 } from './EdgeStyleUtils';
-
-const createMockTheme = (): Theme =>
-  ({
-    palette: {
-      primary: { main: '#1890ff' },
-      allShades: {
-        indigo: { 600: '#3F51B5' },
-        error: { 600: '#F44336' },
-      },
-    },
-  } as unknown as Theme);
 
 const createMockEdge = (
   id: string,
@@ -46,10 +35,7 @@ const createMockEdge = (
 });
 
 describe('EdgeStyleUtils', () => {
-  let theme: Theme;
-
   beforeEach(() => {
-    theme = createMockTheme();
     clearEdgeStyleCache();
   });
 
@@ -66,7 +52,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -89,11 +74,10 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
-      expect(style.stroke).toBe(theme.palette.primary.main);
+      expect(style.stroke).toBe(defaultColors.brand[600]);
       expect(style.opacity).toBe(1);
     });
 
@@ -109,7 +93,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -128,13 +111,12 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         true,
         'col1',
         'col2'
       );
 
-      expect(style.stroke).toBe(theme.palette.primary.main);
+      expect(style.stroke).toBe(defaultColors.brand[600]);
       expect(style.opacity).toBe(1);
     });
 
@@ -150,13 +132,12 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         'col1',
-        theme,
         true,
         'col1',
         'col2'
       );
 
-      expect(style.stroke).toBe(theme.palette.allShades.indigo[600]);
+      expect(style.stroke).toBe(defaultColors.indigo[600]);
     });
 
     it('highlights DQ edges with error color', () => {
@@ -171,11 +152,10 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
-      expect(style.stroke).toBe(theme.palette.allShades.error[600]);
+      expect(style.stroke).toBe(defaultColors.error[600]);
       expect(style.opacity).toBe(1);
     });
 
@@ -191,14 +171,13 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false,
         undefined,
         undefined,
         true
       );
 
-      expect(style.stroke).toBe(theme.palette.primary.main);
+      expect(style.stroke).toBe(defaultColors.brand[600]);
     });
 
     it('caches edge styles', () => {
@@ -213,7 +192,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -223,7 +201,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -243,7 +220,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -253,7 +229,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -278,7 +253,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -298,7 +272,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         true,
         'col1',
         'col3'
@@ -319,7 +292,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -338,11 +310,10 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
-      expect(style.stroke).toBe(theme.palette.allShades.error[600]);
+      expect(style.stroke).toBe(defaultColors.error[600]);
     });
 
     it('maintains consistent strokeWidth', () => {
@@ -357,7 +328,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -378,7 +348,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -390,7 +359,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -413,7 +381,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -423,7 +390,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -435,7 +401,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -445,7 +410,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -467,7 +431,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -477,7 +440,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -487,7 +449,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -499,7 +460,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -518,7 +478,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -530,7 +489,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -549,7 +507,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 
@@ -561,7 +518,6 @@ describe('EdgeStyleUtils', () => {
         tracedColumns,
         dqHighlightedEdges,
         undefined,
-        theme,
         false
       );
 

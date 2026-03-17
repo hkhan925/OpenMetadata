@@ -1130,7 +1130,7 @@ const DomainDetails = ({
       <Box
         className={isTreeView ? 'domain-tree-view-variant' : ''}
         sx={{
-          ...getDomainContainerStyles(theme),
+          ...getDomainContainerStyles(),
           ...(isTreeView && { border: 'none' }),
         }}>
         {content}

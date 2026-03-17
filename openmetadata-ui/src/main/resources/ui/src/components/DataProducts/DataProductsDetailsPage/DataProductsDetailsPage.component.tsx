@@ -949,7 +949,7 @@ const DataProductsDetailsPage = ({
   return (
     <>
       {breadcrumbs}
-      <Box sx={getDomainContainerStyles(theme)}>{content}</Box>
+      <Box sx={getDomainContainerStyles()}>{content}</Box>
     </>
   );
 };
